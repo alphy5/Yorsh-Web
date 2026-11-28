@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sazón del Este – Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F8F2; --surface:#FFFFFF; --ink:#0F2D4A; --muted:#55697C; --line:#D9E3DA;
+  --accent:#F5A623; --accent-ink:#2B1B00; --brand:#0F2D4A; --brand-ink:#F4F8F2;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1A2A; --surface:#12283D; --ink:#EAF1E8; --muted:#9FB2C3; --line:#23405A;
+    --accent:#F5A623; --accent-ink:#2B1B00; --brand:#12283D; --brand-ink:#EAF1E8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1A2A; --surface:#12283D; --ink:#EAF1E8; --muted:#9FB2C3; --line:#23405A;
+  --accent:#F5A623; --accent-ink:#2B1B00; --brand:#12283D; --brand-ink:#EAF1E8; color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:10}
+header{background:var(--brand);color:var(--brand-ink);padding:28px 20px 24px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-family:"Bricolage Grotesque",Georgia,"Times New Roman",serif;font-weight:800;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1;margin:0 0 8px;letter-spacing:-.02em}
+header p{margin:0;opacity:.85;max-width:34ch}
+.info{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:.85rem}
+.info span{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;scrollbar-width:none}
+nav button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:500;padding:8px 16px;border-radius:999px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:8px 20px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.item h3{font-family:"Bricolage Grotesque",Georgia,serif;font-size:1.15rem;margin:0}
+.item p{grid-column:1;margin:0;color:var(--muted);font-size:.92rem;max-width:44ch}
+.price{grid-row:1;grid-column:2;font-weight:700;background:var(--accent);color:var(--accent-ink);padding:2px 10px;border-radius:6px;align-self:start;white-space:nowrap}
+.qty{grid-column:2;grid-row:2;justify-self:end;display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer}
+.qty b{min-width:1ch;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--brand);color:var(--brand-ink);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));z-index:6;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar a{background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px}
+.bar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{padding:24px 20px;color:var(--muted);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<a href="../index.html" style="display:block;background:#0F2D4A;color:#F4F8F2;text-align:center;padding:10px 16px;text-decoration:none;font:600 13px system-ui">← Volver a YORSH WEB</a>
+<header><div class="wrap">
+  <h1>Sazón del Este</h1>
+  <p>Comida criolla hecha al momento, en Santo Domingo Este.</p>
+  <div class="info"><span>Lun a sáb, 7 a. m. a 9 p. m.</span><span>Delivery en la zona</span></div>
+</div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap" id="list"></div></main>
+<footer>Menú de ejemplo creado por Yorsh. Los precios están en pesos dominicanos (RD$).</footer>
+<div class="bar" id="bar"><div class="wrap"><div><b id="count"></b><br><span id="total"></span></div><a id="send" href="#">Pedir por WhatsApp</a></div></div>
+<script>
+var WA="18095550000"; // Cambia por el WhatsApp del negocio
+var MENU=[
+ {c:"Desayunos",n:"Mangú con los tres golpes",d:"Plátano majado con cebolla encurtida, queso frito, salami y huevo.",p:260},
+ {c:"Desayunos",n:"Huevos revueltos con salami",d:"Con tostadas y mantequilla.",p:220},
+ {c:"Desayunos",n:"Avena caliente",d:"Con canela y leche.",p:90},
+ {c:"Almuerzos",n:"La bandera",d:"Arroz blanco, habichuelas rojas y carne guisada. Ensalada incluida.",p:290},
+ {c:"Almuerzos",n:"Pollo guisado",d:"Con arroz, moro de guandules y ensalada verde.",p:270},
+ {c:"Almuerzos",n:"Pernil al horno",d:"Cerdo horneado con ajo y orégano, tostones y arroz.",p:330},
+ {c:"Almuerzos",n:"Chivo guisado",d:"Receta de la casa, con yuca hervida.",p:390},
+ {c:"Frituras",n:"Tostones (4 unidades)",d:"Con salsa de ajo.",p:120},
+ {c:"Frituras",n:"Yaniqueques (2 unidades)",d:"Crujientes, recién hechos.",p:90},
+ {c:"Frituras",n:"Quipes (3 unidades)",d:"Rellenos de carne molida.",p:150},
+ {c:"Frituras",n:"Chicharrón de pollo",d:"Porción para compartir, con limón.",p:260},
+ {c:"Bebidas",n:"Jugo de chinola",d:"Natural, hecho al momento.",p:95},
+ {c:"Bebidas",n:"Morir soñando",d:"Leche con jugo de naranja.",p:115},
+ {c:"Bebidas",n:"Batida de mamey",d:"Cremosa y bien fría.",p:140},
+ {c:"Bebidas",n:"Agua",d:"500 ml.",p:40}
+];
+var cats=[],cart={},cur="Desayunos";
+MENU.forEach(function(m,i){m.i=i;if(cats.indexOf(m.c)<0)cats.push(m.c)});
+var money=function(n){return "RD$"+n.toLocaleString("es-DO")};
+function tabs(){
+  var t=document.getElementById("tabs");t.innerHTML="";
+  cats.forEach(function(c){
+    var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cur);
+    b.onclick=function(){cur=c;tabs();list()};t.appendChild(b);
+  });
+}
+function list(){
+  var l=document.getElementById("list");l.innerHTML="";
+  MENU.filter(function(m){return m.c===cur}).forEach(function(m){
+    var q=cart[m.i]||0,d=document.createElement("div");d.className="item";
+    d.innerHTML='<h3></h3><span class="price">'+money(m.p)+'</span><p></p><div class="qty"><button aria-label="Quitar uno">−</button><b>'+q+'</b><button aria-label="Agregar uno">+</button></div>';
+    d.querySelector("h3").textContent=m.n;d.querySelector("p").textContent=m.d;
+    var bs=d.querySelectorAll("button");
+    bs[0].onclick=function(){if(cart[m.i]){cart[m.i]--;if(!cart[m.i])delete cart[m.i];list();sum()}};
+    bs[1].onclick=function(){cart[m.i]=(cart[m.i]||0)+1;list();sum()};
+    l.appendChild(d);
+  });
+}
+function sum(){
+  var n=0,t=0,lines=[];
+  Object.keys(cart).forEach(function(k){var m=MENU[k],q=cart[k];n+=q;t+=q*m.p;lines.push(q+" x "+m.n)});
+  var bar=document.getElementById("bar");bar.className="bar"+(n?" on":"");
+  document.getElementById("count").textContent=n+(n===1?" producto":" productos");
+  document.getElementById("total").textContent="Total: "+money(t);
+  var msg="Hola, quiero hacer este pedido:\n"+lines.join("\n")+"\nTotal: "+money(t);
+  document.getElementById("send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+}
+tabs();list();sum();
+</script>
+</body>
+</html>
