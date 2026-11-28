@@ -1,0 +1,20 @@
+YORSH WEB — Portafolio personal
+
+ARCHIVOS
+- index.html: página principal del portafolio.
+- proyectos/sazon-del-este.html: demostración interactiva del menú digital.
+- assets/images/: carpeta preparada para imágenes adicionales.
+
+WHATSAPP
+El número proporcionado se configuró en formato internacional dominicano:
++1 849-572-6916
+En los enlaces wa.me se representa como 18495726916.
+
+IMPORTANTE ANTES DE PUBLICAR
+1. Confirma que deseas publicar tu número personal en un sitio público.
+2. El botón de pedidos de Sazón del Este conserva un número de ejemplo (18095550000). Cámbialo por el WhatsApp del restaurante cuando adaptes esta demostración para un cliente real.
+3. Añade un correo profesional y perfiles sociales cuando los tengas.
+4. Sazón del Este se presenta expresamente como proyecto demostrativo, no como cliente real.
+
+PUBLICACIÓN
+Sube toda la carpeta YORSH-WEB manteniendo la estructura de archivos. El archivo index.html debe quedar en la raíz del sitio. No subas solo index.html, porque el enlace de demostración necesita la carpeta proyectos.

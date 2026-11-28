@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090B12">
+<meta name="description" content="YORSH WEB: diseño y desarrollo de páginas web modernas para pequeños negocios.">
+<title>YORSH WEB — Diseño y desarrollo web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--text:#f4f5fb;--muted:#a3a9bb;--line:#252c40;--accent:#9b7bff;--accent2:#6c4ee6;--green:#9ce6c1}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(9,11,18,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font:700 1.25rem "Space Grotesk",sans-serif;letter-spacing:-.06em}.logo span{color:var(--accent)}
+.links{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:.92rem}.links a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:12px;background:var(--accent);color:#100b20;font-weight:700;border:1px solid var(--accent);transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#b29cff}.btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}.btn.secondary:hover{border-color:var(--accent);color:#c7b8ff}
+.hero{position:relative;overflow:hidden;padding:112px 0 94px;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-180px;background:radial-gradient(circle,rgba(126,91,255,.23),transparent 68%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #393052;border-radius:999px;color:#c6b8ff;background:rgba(155,123,255,.08);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.12;letter-spacing:-.045em}
+h1{font-size:clamp(2.8rem,7vw,5.6rem);max-width:850px;margin:25px 0 22px}
+.gradient{background:linear-gradient(100deg,#c7b8ff,#8f73ff 55%,#74d9c0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.12rem;color:var(--muted);max-width:640px;margin:0 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}.hero-note{margin-top:48px;color:#777f94;font-size:.84rem}
+section{padding:88px 0}.section-head{max-width:670px;margin-bottom:38px}.kicker{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+h2{font-size:clamp(2rem,4vw,3.25rem);margin:10px 0 14px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px;min-height:210px}
+.card .icon{width:43px;height:43px;border-radius:12px;background:#211b39;color:#c6b8ff;display:grid;place-items:center;font-size:1.25rem;margin-bottom:22px}
+.card h3{font-size:1.2rem;margin:0 0 10px}.card p{color:var(--muted);font-size:.94rem;margin:0}
+.project{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;background:linear-gradient(135deg,#141a2a,#10131d);border:1px solid var(--line);border-radius:22px;padding:18px}
+.preview{min-height:320px;border-radius:15px;background:linear-gradient(145deg,#0f2d4a,#173a54 55%,#f5a623 160%);padding:22px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.browser{width:100%;max-width:430px;background:#f4f8f2;color:#0f2d4a;border-radius:12px;overflow:hidden;box-shadow:0 25px 65px #0008;transform:rotate(-2deg)}
+.browser-top{height:25px;background:#e4e9e4;display:flex;align-items:center;gap:5px;padding:0 10px}.browser-top i{width:6px;height:6px;border-radius:50%;background:#9aa5a0}
+.menu-shot{padding:18px}.menu-shot small{color:#687c8d}.menu-shot h3{font-size:1.8rem;margin:6px 0}.menu-line{display:flex;justify-content:space-between;border-bottom:1px solid #d9e3da;padding:9px 0;font-size:.75rem}.menu-price{background:#f5a623;border-radius:4px;padding:1px 5px;font-weight:700}
+.project-info{padding:22px}.project-info h3{font-size:1.8rem;margin:10px 0}.project-info p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.tag{font-size:.75rem;color:#c8c1df;border:1px solid #39334d;border-radius:99px;padding:5px 10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}.step{padding:22px 0;border-top:1px solid var(--line);counter-increment:step}.step:before{content:"0" counter(step);color:var(--accent);font:600 1rem "Space Grotesk"}.step h3{margin:13px 0 8px}.step p{color:var(--muted);font-size:.94rem;margin:0}
+.contact{background:linear-gradient(135deg,#17142a,#101522);border:1px solid #332b50;border-radius:22px;padding:clamp(25px,5vw,55px);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.contact h2{max-width:570px}.contact p{color:var(--muted);max-width:560px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:#7f879b;font-size:.85rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.project{grid-template-columns:1fr}.links{gap:14px}.nav-cta{display:none}}
+@media(max-width:560px){.container{width:min(100% - 30px,1120px)}.nav{height:66px}.links a:not(:last-child){display:none}.hero{padding:82px 0 70px}section{padding:68px 0}.grid,.steps{grid-template-columns:1fr}.card{min-height:unset}.preview{min-height:250px}.contact{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="logo" href="#">YORSH<span>.</span> WEB</a>
+<nav class="links" aria-label="Navegación"><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a></nav>
+<a class="btn nav-cta" href="https://wa.me/18495726916?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web">Hablemos ↗</a>
+</div></header>
+<main>
+<section class="hero"><div class="container">
+<div class="eyebrow"><span class="dot"></span> Diseño y desarrollo web</div>
+<h1>Tu negocio merece una presencia <span class="gradient">digital profesional.</span></h1>
+<p class="lead">Creo páginas web modernas, claras y funcionales para pequeños negocios que quieren mostrar lo que ofrecen y conectar mejor con sus clientes.</p>
+<div class="actions"><a class="btn" href="#proyectos">Explorar proyectos <span>↗</span></a><a class="btn secondary" href="https://wa.me/18495726916?text=Hola%2C%20me%20interesa%20crear%20una%20p%C3%A1gina%20web">Solicitar información</a></div>
+<div class="hero-note">Soluciones web pensadas para negocios reales. Diseño adaptable a móviles y computadoras.</div>
+</div></section>
+<section id="servicios"><div class="container">
+<div class="section-head"><div class="kicker">Qué puedo desarrollar</div><h2>Una web que trabaje a favor de tu negocio.</h2><p>Diseño cada proyecto según el tipo de negocio, sus objetivos y la experiencia que necesita ofrecer a sus visitantes.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">▤</div><h3>Webs para negocios</h3><p>Una presencia profesional para presentar tu empresa, servicios, ubicación y formas de contacto.</p></article>
+<article class="card"><div class="icon">☷</div><h3>Menús digitales</h3><p>Menús organizados por categorías, precios claros y opciones para facilitar pedidos por WhatsApp.</p></article>
+<article class="card"><div class="icon">✳</div><h3>Landing pages</h3><p>Páginas enfocadas en promocionar un producto, servicio, oferta o campaña específica.</p></article>
+</div></div></section>
+<section id="proyectos"><div class="container">
+<div class="section-head"><div class="kicker">Trabajo demostrativo</div><h2>Proyectos que puedes explorar.</h2><p>Ejemplos de soluciones web para mostrar cómo puede funcionar una página adaptada a las necesidades de un negocio.</p></div>
+<article class="project">
+<div class="preview"><div class="browser"><div class="browser-top"><i></i><i></i><i></i></div><div class="menu-shot"><small>MENÚ DIGITAL · SANTO DOMINGO ESTE</small><h3>Sazón del Este</h3><small>Comida criolla hecha al momento</small><div class="menu-line"><span>Mangú con los tres golpes</span><b class="menu-price">RD$260</b></div><div class="menu-line"><span>La bandera</span><b class="menu-price">RD$290</b></div><div class="menu-line"><span>Chivo guisado</span><b class="menu-price">RD$390</b></div></div></div></div>
+<div class="project-info"><div class="kicker">Proyecto 01 · Restaurante</div><h3>Sazón del Este</h3><p>Ejemplo de menú digital para un negocio de comida. Incluye categorías, precios, selección de productos, carrito y preparación del pedido para enviarlo por WhatsApp.</p><div class="tags"><span class="tag">Menú digital</span><span class="tag">Carrito</span><span class="tag">WhatsApp</span><span class="tag">Responsive</span></div><a class="btn" href="proyectos/sazon-del-este.html">Ver demostración ↗</a></div>
+</article>
+<p style="color:#858ca0;font-size:.82rem;margin:14px 4px 0">Sazón del Este es un proyecto demostrativo, no un cliente comercial.</p>
+</div></section>
+<section id="proceso"><div class="container">
+<div class="section-head"><div class="kicker">Cómo trabajamos</div><h2>Del concepto a una web lista para mostrar.</h2><p>Un proceso sencillo para mantener claro qué necesita el negocio y qué se va a construir.</p></div>
+<div class="steps">
+<div class="step"><h3>Conocemos tu negocio</h3><p>Conversamos sobre tus servicios, clientes y objetivos para definir qué debe comunicar tu página.</p></div>
+<div class="step"><h3>Diseño y desarrollo</h3><p>Preparo una propuesta visual y construyo una experiencia adaptada a móviles y computadoras.</p></div>
+<div class="step"><h3>Revisión y publicación</h3><p>Revisamos el resultado, ajustamos los detalles acordados y coordinamos su publicación.</p></div>
+</div></div></section>
+<section id="contacto"><div class="container"><div class="contact"><div><div class="kicker">Hablemos de tu proyecto</div><h2>¿Listo para darle presencia digital a tu negocio?</h2><p>Cuéntame qué necesitas y conversemos sobre una página web que se adapte a tu negocio.</p></div><a class="btn" href="https://wa.me/18495726916?text=Hola%2C%20vi%20tu%20portafolio%20YORSH%20WEB%20y%20quiero%20consultar%20sobre%20una%20p%C3%A1gina%20web">Contactar por WhatsApp ↗</a></div></div></section>
+</main>
+<footer><div class="container foot"><span>© 2026 YORSH WEB. Diseño y desarrollo web.</span><span>Portafolio personal · República Dominicana</span></div></footer>
+</body>
+</html>
